@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School_manager</title>
+</head>
+<body>
+    {% extends "base.html" %}
+    {% block title %}Accueil · School Manager{% endblock %}
+    {% block content %}
+        <h1>Bienvenue dans School Manager</h1>
+        <p>Établissement : <strong>{{ school_name }}</strong></p>
+        <p>Nombre de classes : {{ nb_classes }}</p>
+        <a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
+    {% endblock %}
+</body>
+</html>
