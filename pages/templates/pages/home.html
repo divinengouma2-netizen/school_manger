@@ -11,7 +11,8 @@
     {% block content %}
         <h1>Bienvenue dans School Manager</h1>
         <p>Établissement : <strong>{{ school_name }}</strong></p>
-        <p>Nombre de classes : {{ nb_classes }}</p>
+        <p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
+        <p>dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
         <a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
     {% endblock %}
 </body>

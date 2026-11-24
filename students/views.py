@@ -1,30 +1,62 @@
 #Données temporaires: elles viendront de la base de données plus tard
-students= [
-    {"id": 1, "first_name": "Hawa", "last_name": "Diallo", "classe": "L1", "activate": True},
-    {"id": 2, "first_name": "Moussa", "last_name": "Ndiaye", "classe": "L2", "activate": True},
-    {"id": 3, "first_name": "Fatou", "last_name": "Diop", "classe": "L1", "activate": False},
-    {"id": 4, "first_name": "Mouhamed", "last_name": "Diallo", "classe": "L3", "activate": True},
-]
+from django.contrib import messages 
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-from django.shortcuts import render
-from django.http import HttpResponse
-from django.http import Http404
+from .forms import StudentForm 
+from .models import Student 
 
 # Create your views here.
 
 def student_list(request):
-    context = {"students": students}
+    query = request.GET.get("q", "")
+    students = Student.objects.all()
+    if query:
+        students = students.filter(
+            Q(first_name__icontains=query) | Q(last_name__icontains=query)
+        )
+    context = {"students": students, "query": query}
     return render(request, "students/student_list.html", context)
 def student_detail(request, id):
-    for student in students:
-        if student["id"] == id:
-            context = {"student": student}
-            return render(request, "students/student_detail.html", context)
-    raise Http404("Etudiant introuvable")
+    student = get_object_or_404(Student, id=id)
+    context = {"student": student}
+    return render(request, "students/student_detail.html", context)
 def students_by_class(request, classe):
-    selection = []
-    for student in students:
-        if student["classe"] == classe:
-            selection.append(student)
-    context = {"students": selection}
+    students = Student.objects.filter(classe=classe)
+    context = {"students": students}
     return render(request, "students/student_list.html", context)
+from .models import Student
+def student_create(request):  
+    if request.method == "POST":     
+        form = StudentForm(request.POST)         
+        if form.is_valid():        
+            student = form.save()
+            messages.success(request, f"{student} a été inscrit(e).")            
+            return redirect("students:detail", id=student.id)     
+    else:        
+        form = StudentForm()     
+    context = {"form": form, "title": "Inscrire un étudiant"}     
+    return render(request, "students/student_form.html", context) 
+def student_update(request, id):     
+    student = get_object_or_404(Student, id=id)     
+    if request.method == "POST":         
+        form = StudentForm(request.POST, instance=student)         
+        if form.is_valid():             
+            form.save()             
+            messages.success(                 
+                request, f"La fiche de {student} a été mise à jour."             
+            )             
+            return redirect("students:detail", id=student.id)     
+    else:         
+        form = StudentForm(instance=student)     
+    context = {"form": form, "title": f"Modifier {student}", "student": student}     
+    return render(request, "students/student_form.html", context) 
+def student_delete(request, id):     
+    student = get_object_or_404(Student, id=id)     
+    if request.method == "POST":         
+        name = str(student)         
+        student.delete()         
+        messages.success(request, f"{name} a été supprimé(e).")         
+        return redirect("students:list")     
+    context = {"student": student}     
+    return render(request, "students/student_confirm_delete.html", context) 

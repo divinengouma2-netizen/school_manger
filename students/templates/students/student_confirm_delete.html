@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "base.html" %}   
+    {% block title %}Supprimer {{ student }}{% endblock %}   
+    {% block content %}     
+        <h1>Supprimer {{ student }} ?</h1>     
+        <p>Cette action est définitive : la fiche sera effacée de la base.</p>     
+        <form method="post">         
+            {% csrf_token %}         
+            <button type="submit" class="btn-danger">Oui, supprimer</button>         
+            <a href="{% url 'students:detail' student.id %}">Annuler</a>     
+        </form> 
+    {% endblock %} 
+</body>
+</html>
