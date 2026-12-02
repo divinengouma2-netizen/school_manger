@@ -1,5 +1,7 @@
 #Données temporaires: elles viendront de la base de données plus tard
+from django.shortcuts import redirect 
 from django.contrib import messages 
+from .forms import StudentForm 
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -49,7 +51,7 @@ def student_update(request, id):
             return redirect("students:detail", id=student.id)     
     else:         
         form = StudentForm(instance=student)     
-    context = {"form": form, "title": f"Modifier {student}", "student": student}     
+    context = {"form": form, "title": "Modifier un étudiant"}     
     return render(request, "students/student_form.html", context) 
 def student_delete(request, id):     
     student = get_object_or_404(Student, id=id)     

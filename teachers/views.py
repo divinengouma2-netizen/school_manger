@@ -1,7 +1,7 @@
 from django.contrib import messages 
 from django.shortcuts import redirect, render
 
-from .forms import TeacherForm 
+from .form import TeacherForm 
 from .models import Teacher
 
 # Create your views here.

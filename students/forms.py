@@ -14,7 +14,7 @@ class StudentForm(forms.ModelForm) :
         } 
     def clean_phone(self):         
         phone = self.cleaned_data["phone"].replace(" ", "")
-        raise forms.ValidationError(                
-            "Le numéro doit contenir 9 chiffres, par exemple 77 123 45 67."             
-        )         
+        if phone and (not phone.isascii() or 
+                      not phone.isdigit() or len(phone) != 9):
+            raise forms.ValidationError("Saisir  9 chiffres.")         
         return phone

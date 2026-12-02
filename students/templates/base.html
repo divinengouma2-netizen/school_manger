@@ -32,6 +32,9 @@
                 <p class="message {{ message.tags }}">{{ message }}</p>     
             {% endfor %} 
         {% endif %}
+        {% for message in messages %} 
+            <p class="message {{ message.tags }}">{{ message }}</p> 
+        {% endfor %} 
         {% block content %}
         {% endblock %}
     </main>
