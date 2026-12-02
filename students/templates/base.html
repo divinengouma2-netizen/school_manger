@@ -37,6 +37,15 @@
         {% endfor %} 
         {% block content %}
         {% endblock %}
+        {% if user.is_authenticated %} 
+            <span>Bonjour {{ user.username }}</span> 
+            <form method="post" action="{% url 'accounts:logout' %}"> 
+                {% csrf_token %} 
+                <button type="submit">Se déconnecter</button> 
+            </form> 
+        {% else %} 
+            <a href="{% url 'accounts:login' %}">Se connecter</a> 
+        {% endif %} 
     </main>
     <footer>School Manager - Projet de formation django</footer>
 </body>
