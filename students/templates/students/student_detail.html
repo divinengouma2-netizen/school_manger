@@ -1,31 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}
-    {% block title %}{{ student.first_name }} {{ student.last_name }}{% endblock %}
-    {% block content %}
-        {% if perms.students.change_student %} 
-            <a href="{% url 'students:update' student.id %}">Modifier</a> 
-        {% endif %} 
-        {% if perms.students.delete_student %} 
-            <a href="{% url 'students:delete' student.id %}">Supprimer</a> 
-        {% endif %}
-        <a href="{% url 'students:list' %}">← Retour à la liste</a>
-        <h1>{{ student.first_name }} {{ student.last_name|upper }}</h1>
-        <p>Numéro : {{ student.id }}</p>
-        <p>Classe : {{ student.classe }}</p>
-        <p>Téléphone : {{ student.phone|default:"Non renseigné" }}</p>
-        <p>Statut : {% if student.active %}Actif{% else %}Inactif{% endif %}</p>
-        <p>     
-            <a href="{% url 'students:update' student.id %}">Modifier</a>     
-            ·     
-            <a href="{% url 'students:delete' student.id %}">Supprimer</a> 
-        </p> 
-    {% endblock %}
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }} · School Manager{% endblock %}
+
+{% block content %}
+
+<section class="detail-page">
+
+    <div class="detail-heading">
+        <div>
+            <span class="dashboard-label">DOSSIER ÉTUDIANT</span>
+            <h1>Profil de l'étudiant</h1>
+            <p>Consultez les informations détaillées de cet étudiant.</p>
+        </div>
+
+        <a href="{% url 'students:list' %}" class="back-button">
+            ← Retour à la liste
+        </a>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+            </div>
+
+            <div class="profile-identity">
+                <h2>{{ student.first_name }} {{ student.last_name|upper }}</h2>
+                <span class="profile-number">Étudiant N° {{ student.id }}</span>
+            </div>
+
+            <div class="profile-status">
+                {% if student.active %}
+                    <span class="status-badge status-active">Actif</span>
+                {% else %}
+                    <span class="status-badge status-inactive">Inactif</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="profile-body">
+
+            <h3>Informations personnelles</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Prénom</span>
+                    <strong>{{ student.first_name }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Nom</span>
+                    <strong>{{ student.last_name|upper }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Numéro d'identification</span>
+                    <strong>#{{ student.id }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Classe</span>
+                    <strong>{{ student.classe }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Téléphone</span>
+                    <strong>{{ student.phone|default:"Non renseigné" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Statut du dossier</span>
+                    {% if student.active %}
+                        <strong class="detail-active">Actif</strong>
+                    {% else %}
+                        <strong class="detail-inactive">Inactif</strong>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+
+            {% if perms.students.change_student %}
+                <a href="{% url 'students:update' student.id %}"
+                   class="edit-button">
+                    Modifier le dossier
+                </a>
+            {% endif %}
+
+            {% if perms.students.delete_student %}
+                <a href="{% url 'students:delete' student.id %}"
+                   class="delete-button">
+                    Supprimer le dossier
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,42 +1,107 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}
-    {% block title %}Étudiants · School Manager{% endblock %}
-    {% block content %}
-        <h1>Liste des étudiants</h1>
-        <p><a href="{% url 'students:create' %}">+ Inscrire un étudiant</a></p> 
-        <form method="get">
-            <input type="text" name="q" value="{{ query }}"
-                 placeholder="Nom ou prénom">
+
+{% extends "base.html" %}
+
+{% block title %}Étudiants · School Manager{% endblock %}
+
+{% block content %}
+
+<section class="students-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="dashboard-label">GESTION SCOLAIRE</span>
+            <h1>Gestion des étudiants</h1>
+            <p>Consultez et gérez les inscriptions de votre établissement.</p>
+        </div>
+
+        <a href="{% url 'students:create' %}" class="add-button">
+            + Ajouter un étudiant
+        </a>
+    </div>
+
+    <div class="students-toolbar">
+
+        <form method="get" class="search-form">
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Rechercher par nom ou prénom..."
+            >
             <button type="submit">Rechercher</button>
         </form>
-        <a href="{% url 'students:create' %}">Inscrire un étudiant</a> 
-        <p>{{ students|length }} étudiant{{ students|length|pluralize }}</p>
-        <table>
-            <tr>
-                <th>N°</th><th>Prénom</th><th>Nom</th>
-                <th>Classe</th><th>Statut</th>
-            </tr>
-            {% for student in students %}
+
+        <span class="student-count">
+            {{ students|length }} étudiant{{ students|length|pluralize }}
+        </span>
+
+    </div>
+
+    <div class="students-table-container">
+
+        <table class="students-table">
+            <thead>
                 <tr>
-                    <td>{{ student.id }}</td>
-                    <td>
-                      <a href="{% url 'students:detail' student.id %}">{{ student.first_name }}</a>
-                    </td>
-                    <td>{{ student.last_name|upper }}</td>
-                    <td><a href="{% url 'students:by_class' student.classe %}">{{ student.classe }}</a></td>
-                    <td>{% if student.active %}Actif{% else %}Inactif{% endif %}</td>
+                    <th>N°</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Classe</th>
+                    <th>Statut</th>
+                    <th>Consultation</th>
                 </tr>
-            {% empty %}
-                <tr><td colspan="5">Aucun étudiant inscrit.</td></tr>
-            {% endfor %}
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td class="student-id">#{{ student.id }}</td>
+
+                        <td>{{ student.first_name }}</td>
+
+                        <td class="student-lastname">
+                            {{ student.last_name|upper }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'students:by_class' student.classe %}"
+                               class="class-badge">
+                                {{ student.classe }}
+                            </a>
+                        </td>
+
+                        <td>
+                            {% if student.active %}
+                                <span class="status-badge status-active">
+                                    Actif
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-inactive">
+                                    Inactif
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'students:detail' student.id %}"
+                               class="view-link">
+                                Voir le profil →
+                            </a>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <strong>Aucun étudiant trouvé.</strong>
+                            <p>Essayez une autre recherche ou inscrivez un étudiant.</p>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
         </table>
-    {% endblock %}
-</body>
-</html>
+
+    </div>
+
+</section>
+
+{% endblock %}

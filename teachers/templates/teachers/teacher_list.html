@@ -1,27 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}
-    {% block title %}Enseignants · School Manager{% endblock %}
-    {% block content %}
-        <h1>Enseignants</h1>
-        <p><a href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a></p> 
-        <p>{{ teachers|length }} enseignant{{ teachers|length|pluralize }}</p>
-        <table>
-            <tr><th>Prénom</th><th>Nom</th><th>Matière</th></tr>
-            {% for teacher in teachers %}
+{% extends "base.html" %}
+
+{% block title %}Enseignants · School Manager{% endblock %}
+
+{% block content %}
+<div class="teachers-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="page-eyebrow">GESTION DU PERSONNEL</span>
+            <h1>Nos enseignants</h1>
+            <p>Consultez la liste des enseignants de l'établissement.</p>
+        </div>
+
+        <a href="{% url 'teachers:create' %}" class="add-button">
+            + Ajouter un enseignant
+        </a>
+    </div>
+
+    <div class="teachers-summary">
+        <div class="summary-icon">👨‍🏫</div>
+        <div>
+            <strong>{{ teachers|length }}</strong>
+            <span>enseignant{{ teachers|length|pluralize }} enregistré{{ teachers|length|pluralize }}</span>
+        </div>
+    </div>
+
+    <div class="teachers-table-container">
+
+        <table class="teachers-table">
+            <thead>
+                <tr>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Matière enseignée</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for teacher in teachers %}
                 <tr>
                     <td>{{ teacher.first_name }}</td>
-                    <td>{{ teacher.last_name|upper }}</td>
-                    <td>{{ teacher.subject }}</td>
+                    <td class="teacher-name">{{ teacher.last_name|upper }}</td>
+                    <td>
+                        <span class="subject-badge">{{ teacher.subject }}</span>
+                    </td>
+                    <td>
+                        <a href="{% url 'teachers:detail' teacher.id %}" class="view-button">
+                            Voir le profil →
+                        </a>
+                    </td>
                 </tr>
-            {% endfor %}
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        Aucun enseignant n'est enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
-    {% endblock %}
-</body>
-</html>
+
+    </div>
+
+</div>
+{% endblock %}

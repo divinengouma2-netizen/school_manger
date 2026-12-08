@@ -1,25 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}   
-    {% block title %}{{ title }} · School Manager{% endblock %}   
-    {% block content %}     
-        <h1>{{ title }}</h1>     
-        <form method="post">         
-            {% csrf_token %}         
-            {% for field in form %}             
-                <div class="field">                 
-                    {{ field.label_tag }} {{ field }} {{ field.errors }}             
-                </div>         
-            {% endfor %}         
-            <button type="submit">Enregistrer</button>         
-            <a href="{% url 'teachers:list' %}">Annuler</a>     
-        </form> 
-    {% endblock %} 
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · School Manager{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+    <div class="form-heading">
+        <span class="page-eyebrow">GESTION DU PERSONNEL</span>
+        <h1>{{ title }}</h1>
+        <p>Renseignez les informations de l'enseignant.</p>
+    </div>
+
+    <div class="form-card">
+        <form method="post" class="teacher-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="submit-button">
+                    Enregistrer
+                </button>
+
+                <a href="{% url 'teachers:list' %}" class="cancel-button">
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

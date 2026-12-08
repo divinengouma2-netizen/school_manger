@@ -1,22 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %} 
-    {% block content %} 
-    <h1>Connexion à School Manager</h1> 
-    <form method="post"> 
-        {% csrf_token %} 
-        <label for="username">Nom d'utilisateur</label> 
-        <input id="username" name="username" required> 
-        <label for="password">Mot de passe</label> 
-        <input id="password" name="password" type="password" required> 
-        <button type="submit">Se connecter</button> 
-    </form> 
-    {% endblock %} 
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Connexion · School Manager{% endblock %}
+
+{% block content %}
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">S</div>
+
+        <span class="page-eyebrow">ESPACE SÉCURISÉ</span>
+
+        <h1>Bienvenue !</h1>
+        <p class="login-description">
+            Connectez-vous à votre espace School Manager.
+        </p>
+
+        {% if form.errors %}
+            <div class="login-error">
+                Nom d'utilisateur ou mot de passe incorrect.
+            </div>
+        {% endif %}
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+
+            <div class="login-field">
+                <label for="username">Nom d'utilisateur</label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Votre nom d'utilisateur"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="password">Mot de passe</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Votre mot de passe"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Se connecter
+            </button>
+        </form>
+
+        <p class="login-footer">
+            School Manager — Gestion scolaire simplifiée.
+        </p>
+
+    </div>
+
+</div>
+{% endblock %}

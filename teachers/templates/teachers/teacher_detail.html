@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ teacher.first_name }} {{ teacher.last_name }} · School Manager{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="page-eyebrow">GESTION DU PERSONNEL</span>
+            <h1>Profil de l'enseignant</h1>
+            <p>Consultez les informations personnelles et professionnelles.</p>
+        </div>
+
+        <a href="{% url 'teachers:list' %}" class="cancel-button">
+            ← Retour à la liste
+        </a>
+    </div>
+
+    <div class="profile-card">
+
+
+<div class="profile-actions">
+
+    {% if perms.teachers.change_teacher %}
+        <a href="{% url 'teachers:update' teacher.id %}" class="edit-button">
+            Modifier le profil
+        </a>
+    {% endif %}
+
+    {% if perms.teachers.delete_teacher %}
+        <a href="{% url 'teachers:delete' teacher.id %}" class="delete-button">
+            Supprimer
+        </a>
+    {% endif %}
+
+</div>
+
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ teacher.first_name|first|upper }}{{ teacher.last_name|first|upper }}
+            </div>
+
+            <div>
+                <h2>{{ teacher.first_name }} {{ teacher.last_name }}</h2>
+                <span class="subject-badge">{{ teacher.subject }}</span>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <span>Prénom</span>
+                <strong>{{ teacher.first_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Nom</span>
+                <strong>{{ teacher.last_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Adresse e-mail</span>
+                <strong>{{ teacher.email }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Matière enseignée</span>
+                <strong>{{ teacher.subject }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Supprimer un enseignant · School Manager{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="page-eyebrow">GESTION DU PERSONNEL</span>
+            <h1>Supprimer un enseignant</h1>
+            <p>Cette action est définitive.</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <h2>Confirmer la suppression</h2>
+
+        <p>
+            Voulez-vous vraiment supprimer
+            <strong>{{ teacher.first_name }} {{ teacher.last_name }}</strong> ?
+        </p>
+
+        <p>Cette opération supprimera définitivement cet enseignant.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="profile-actions">
+                <button type="submit" class="delete-button">
+                    Oui, supprimer
+                </button>
+
+                <a href="{% url 'teachers:detail' teacher.id %}" class="cancel-button">
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

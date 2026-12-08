@@ -1,35 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}   
-    {% block title %}{{ title }} · School Manager{% endblock %}   
-    {% block content %}   
-        <h1>{{ title }}</h1>    
-        <form method="post">     
-            {% csrf_token %} 
-            {{ form.as_p }} 
-            <button type="submit">Enregistrer</button> 
-            <a href="{% url 'students:list' %}">Annuler</a>   
-            {{ form.non_field_errors }}     
-            {% for field in form %}         
-                <div class="field">             
-                    {{ field.label_tag }}             
-                    {{ field }}             
-                    {{ field.errors }}         
-                </div>     
-            {% endfor %}     
-            <button type="submit">Enregistrer</button>     
-            {% if student %}         
-                <a href="{% url 'students:detail' student.id %}">Annuler</a>     
-            {% else %}         
-                <a href="{% url 'students:list' %}">Annuler</a>     
-            {% endif %} 
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · School Manager{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-heading">
+        <span class="dashboard-label">GESTION SCOLAIRE</span>
+        <h1>{{ title }}</h1>
+        <p>Renseignez les informations demandées ci-dessous.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <h2>Informations de l'étudiant</h2>
+            <p>Les champs doivent être correctement renseignés.</p>
+        </div>
+
+        <form method="post" class="student-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="field">
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="save-button">
+                    Enregistrer
+                </button>
+
+                {% if student %}
+                    <a href="{% url 'students:detail' student.id %}"
+                       class="cancel-button">
+                        Annuler
+                    </a>
+                {% else %}
+                    <a href="{% url 'students:list' %}"
+                       class="cancel-button">
+                        Annuler
+                    </a>
+                {% endif %}
+
+            </div>
+
         </form>
-    {% endblock %} 
-</body>
-</html>
+
+    </div>
+
+</section>
+
+{% endblock %}

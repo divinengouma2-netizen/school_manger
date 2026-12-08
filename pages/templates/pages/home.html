@@ -1,19 +1,100 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School_manager</title>
-</head>
-<body>
-    {% extends "base.html" %}
-    {% block title %}Accueil · School Manager{% endblock %}
-    {% block content %}
-        <h1>Bienvenue dans School Manager</h1>
-        <p>Établissement : <strong>{{ school_name }}</strong></p>
-        <p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
-        <p>dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
-        <a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
-    {% endblock %}
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord · School Manager{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-welcome">
+        <div>
+            <span class="dashboard-label">TABLEAU DE BORD</span>
+            <h1>Bienvenue dans School Manager</h1>
+            <p>Gérez votre établissement scolaire en toute simplicité.</p>
+            <p class="school-name">
+                Établissement : <strong>{{ school_name }}</strong>
+            </p>
+        </div>
+        <div class="welcome-icon">S</div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Vue d'ensemble</h2>
+        <p class="section-description">
+            Voici un aperçu des effectifs de votre établissement.
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon students-icon">E</div>
+                <div>
+                    <p class="stat-title">Total des étudiants</p>
+                    <h2>{{ nb_students }}</h2>
+                    <span class="stat-detail">Étudiants inscrits</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon active-icon">A</div>
+                <div>
+                    <p class="stat-title">Étudiants actifs</p>
+                    <h2>{{ nb_active }}</h2>
+                    <span class="stat-detail">Étudiants actuellement actifs</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon teachers-icon">P</div>
+                <div>
+                    <p class="stat-title">Total des enseignants</p>
+                    <h2>{{ nb_teachers }}</h2>
+                    <span class="stat-detail">Enseignants enregistrés</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Accès rapide</h2>
+        <p class="section-description">
+            Retrouvez rapidement les principales fonctionnalités.
+        </p>
+
+        <div class="quick-links">
+
+            <a href="{% url 'students:list' %}" class="quick-link">
+                <span class="quick-link-icon">E</span>
+                <div>
+                    <strong>Gestion des étudiants</strong>
+                    <p>Consulter la liste des étudiants</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="{% url 'teachers:list' %}" class="quick-link">
+                <span class="quick-link-icon">P</span>
+                <div>
+                    <strong>Gestion des enseignants</strong>
+                    <p>Consulter la liste des enseignants</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="{% url 'pages:about' %}" class="quick-link">
+                <span class="quick-link-icon">I</span>
+                <div>
+                    <strong>À propos</strong>
+                    <p>En savoir plus sur l'application</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

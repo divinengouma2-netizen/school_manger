@@ -1,17 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% extends "base.html" %}
-    {% block title %}À propos · School Manager{% endblock %}
-    {% block content %}
-        <h1>À propos</h1>
-        <p>School Manager est l'application de gestion de notre école.</p>
-        <p>Elle permet de consulter les étudiants et les enseignants.</p>
-    {% endblock %}
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}À propos · School Manager{% endblock %}
+
+{% block content %}
+<div class="about-page">
+
+    <section class="about-hero">
+        <span class="page-eyebrow">DÉCOUVRIR NOTRE PLATEFORME</span>
+        <h1>À propos de <span>School Manager</span></h1>
+        <p>
+            Une solution numérique conçue pour simplifier
+            et améliorer la gestion de notre établissement scolaire.
+        </p>
+    </section>
+
+    <section class="about-content">
+        <div class="about-icon">S</div>
+
+        <div class="about-text">
+            <h2>Notre plateforme</h2>
+            <p>
+                School Manager est une application de gestion scolaire
+                qui centralise les informations essentielles de notre
+                établissement.
+            </p>
+            <p>
+                Elle permet de consulter les informations des étudiants
+                et des enseignants dans un espace simple, organisé et accessible.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-features">
+        <h2>Que permet School Manager ?</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-number">01</div>
+                <h3>Gestion des étudiants</h3>
+                <p>
+                    Consulter les informations des étudiants,
+                    leurs classes et leur statut.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">02</div>
+                <h3>Gestion des enseignants</h3>
+                <p>
+                    Accéder aux informations du personnel enseignant
+                    et aux matières enseignées.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">03</div>
+                <h3>Organisation</h3>
+                <p>
+                    Regrouper les informations importantes
+                    dans une interface claire et structurée.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-footer">
+        <h2>Une gestion scolaire plus simple.</h2>
+        <p>School Manager — Au service d'une meilleure organisation.</p>
+    </section>
+
+</div>
+{% endblock %}
